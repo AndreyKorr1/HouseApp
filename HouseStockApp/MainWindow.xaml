@@ -1,0 +1,97 @@
+﻿<Window x:Class="HouseStockApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление заявками на ремонт и обслуживание"
+        Height="700" Width="950"
+        
+        Icon="/Resources/icon.ico">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F4E8D3" Padding="15">
+            <Image Source="/Resources/logo.png" Height="40" HorizontalAlignment="Left" Stretch="Uniform" />
+        </Border>
+        <Button x:Name="NavigateButton" 
+        Content="Выход"
+        FontSize="16"
+        Background="#67BA80 "
+        Click="NavigateButton_Click"
+        Margin="82,16,742,16"/>
+        <Button Content="Добавить заявку" Background="#67BA80 " Click="OnAddRequestClick" MinWidth="130" Margin="791,23,20,10"/>
+        <Button Content="Удалить" Background="#67BA80 " Click="OnDeleteRequestClick" MinWidth="130" Margin="628,23,179,10"/>
+        <ListView x:Name="RequestsListView"
+                  Grid.Row="1"
+                  Margin="20"
+                  FontFamily="Segoe UI"
+                  SelectionMode="Single"
+                  MouseDoubleClick="RequestsListView_MouseDoubleClick"
+                  Background="Transparent"
+                  BorderBrush="LightGray"
+                  BorderThickness="1">
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Margin" Value="0,0,0,8"/>
+                    <Setter Property="Padding" Value="12"/>
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock FontWeight="Bold" FontSize="14">
+                            <Run Text="Адрес:"/>
+                            <Run Text="{Binding Apartment.House.Address, FallbackValue='—'}"/>
+                            <Run Text=" | Кв."/>
+                            <Run Text="{Binding Apartment.ApartmentNumber, FallbackValue='—'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Заявитель:" FontWeight="Bold"/>
+                            <Run Text="{Binding ApplicantName, FallbackValue='—'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Телефон:" FontWeight="Bold"/>
+                            <Run Text="{Binding ContactPhone, FallbackValue='—'}"/>
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0">
+                            <Run Text="Проблема:" FontWeight="Bold"/>
+                            <Run Text="{Binding ProblemDescription, FallbackValue='—'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Исполнитель:" FontWeight="Bold"/>
+                            <Run Text="{Binding Employee.FullName, FallbackValue='—', TargetNullValue='—'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Статус:" FontWeight="Bold"/>
+                            <Run Text="{Binding Status, FallbackValue='—'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Создана:" FontWeight="Bold"/>
+                            <Run Text="{Binding CreatedAt, StringFormat='dd.MM.yyyy HH:mm', FallbackValue='—'}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20">
+            
+            <Button Content="История по адресу" Click="OnHistoryByAddressClick" MinWidth="130"/>
+            <Button Content="История по сотруднику"  Click="OnHistoryByEmployeeClick" MinWidth="130"/>
+           
+            <Button Content="Адреса"  Click="OnViewAddressesClick" MinWidth="130"/>
+            <Button Content="Сотрудники"  Click="OnViewEmployeesClick" MinWidth="130"/>
+            <Button Content="Закрытые заявки" Click="OnShowClosedRequestsClick" MinWidth="130" Margin="10,0,0,0"/>
+
+        </StackPanel>
+    </Grid>
+</Window>

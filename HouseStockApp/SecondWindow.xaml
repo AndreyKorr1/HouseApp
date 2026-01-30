@@ -1,0 +1,50 @@
+﻿<Window x:Class="HouseStockApp.SecondWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Второе окно" 
+        Height="450" 
+        Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <ListView x:Name="RequestsListView"
+Grid.Row="1"
+Margin="20"
+FontFamily="Segoe UI"
+SelectionMode="Single"
+ 
+Background="Transparent"
+BorderBrush="LightGray"
+BorderThickness="1">
+        </ListView>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="300">
+            <TextBlock Text="Выберите роль для входа:" 
+                       FontSize="18" 
+                       Margin="0,0,0,20"
+                       HorizontalAlignment="Center"/>
+           
+            
+            <ComboBox x:Name="WindowSelector" 
+                      Height="28" 
+                      FontSize="16"
+                      Margin="0,0,0,20" Width="184">
+                <ComboBoxItem Content="Администратор" Tag="Admin"/>
+                <ComboBoxItem Content="Жилец" Tag="Zil"/>
+                
+            </ComboBox>
+
+           
+            <Button x:Name="NavigateButton" 
+                    Content="Войти" 
+                    Width="138"
+                    Height="34"
+                    FontSize="16"
+                    Click="NavigateButton_Click"
+                    Margin="0,0,0,10"/>
+
+          
+
+
+        </StackPanel>
+    </Grid>
+</Window>
